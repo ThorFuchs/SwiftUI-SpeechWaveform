@@ -9,8 +9,8 @@ final class PauseEnvelopeTests: XCTestCase {
         XCTAssertEqual(envelope.frame(at: 10), initial)
         let middle = envelope.frame(at: 10.12).levels
         XCTAssertEqual(middle[0], 0)
-        XCTAssertEqual(middle[1], 0.1, accuracy: 1e-10)
-        XCTAssertEqual(middle[2], 0.25, accuracy: 1e-10)
+        XCTAssertEqual(middle[1], 0.2, accuracy: 1e-10)
+        XCTAssertEqual(middle[2], 0.5, accuracy: 1e-10)
         XCTAssertEqual(envelope.frame(at: 10.24).levels, [0, 0, 0])
         XCTAssertEqual(envelope.frame(at: 11).levels, [0, 0, 0])
     }

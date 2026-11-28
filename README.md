@@ -1,7 +1,7 @@
 # SwiftUI-SpeechWaveform
 
 A small, dependency-free Swift package for native speech activity and measured
-audio-envelope visualizations. Candidate SW02; not yet released.
+audio-envelope visualizations. Candidate SW03; not yet released.
 
 Swift tools 6.0; declared macOS 13+ and iOS/iPadOS 16+ minimums. Core also builds on Linux. SwiftUI is conditional on availability. Apple deployment minimums remain unqualified.
 
@@ -29,10 +29,14 @@ Width and tint are owned by the host. The view is decorative, noninteractive,
 and hidden from accessibility; playback controls must communicate their state.
 
 The default activity source is procedural, not an audio measurement. It scrolls
-while playing, settles visually on pause (240 ms) and requests no periodic
-animation while at rest. Idle and buffering render the resting line. Reduce
-Motion suppresses animation. Native timing and lifecycle behavior still need
-visual qualification.
+while playing on the system-selected SwiftUI animation cadence, rises over
+180 ms and settles on pause over 240 ms. The motion uses monotonic time,
+bounded quintic easing and interruption-aware retargeting. Measured packet
+changes interpolate over 45 ms (display only); an empty packet is unavailable,
+and source switches never blend procedural and measured data. Idle, buffering,
+settled measured frames and Reduce Motion request no periodic animation.
+Background scenes pause their animation schedule. Native timing, lifecycle and
+performance still need visual qualification.
 
 ## Actual amplitude data
 
@@ -59,6 +63,6 @@ synthetic activity. The pause tail is a visual transition, not new samples.
 Run `bash Scripts/qualify.sh` from a clean Git checkout. It records the exact
 commit, tree and toolchain, runs Debug and Release and requires the native
 ImageRenderer witness on macOS. See [runner setup](Documentation/Runners.md)
-and [candidate evidence](Documentation/SW02.md). No View Markdown code or speech
+and [SW02 evidence](Documentation/SW02.md) and [SW03 motion acceptance](Documentation/SW03.md). No View Markdown code or speech
 engine is modified here. No production integration or release is implied by
 Linux tests.

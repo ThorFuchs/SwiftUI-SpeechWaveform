@@ -6,9 +6,11 @@ struct PauseEnvelope: Equatable, Sendable {
     let frame: WaveformFrame
     let startedAt: TimeInterval
 
+    var transition: FrameTransition {
+        FrameTransition(from: frame, startedAt: startedAt, duration: Self.duration, curve: .smooth)
+    }
+
     func frame(at time: TimeInterval) -> WaveformFrame {
-        let elapsed = time - startedAt
-        let remaining = elapsed.isFinite ? max(0, min(1, 1 - elapsed / Self.duration)) : 0
-        return WaveformFrame(frame.levels.map { $0 * remaining * remaining })
+        transition.frame(towards: WaveformFrame(Array(repeating: 0, count: frame.levels.count)), at: time)
     }
 }
