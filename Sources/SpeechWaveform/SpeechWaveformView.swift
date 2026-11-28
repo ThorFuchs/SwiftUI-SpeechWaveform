@@ -95,13 +95,16 @@ public struct SpeechWaveformView: View {
 }
 
 #if DEBUG
-private struct SpeechWaveformPreview: PreviewProvider {
-    static var previews: some View {
-        Group {
-            WaveformPreviewContent().preferredColorScheme(.light).previewDisplayName("Motion Lab · Light")
-            WaveformPreviewContent().preferredColorScheme(.dark).previewDisplayName("Motion Lab · Dark")
-        }
-    }
+@available(iOS 16.0, macOS 13.0, *)
+#Preview("Motion Lab · Light") {
+    WaveformPreviewContent()
+        .preferredColorScheme(.light)
+}
+
+@available(iOS 16.0, macOS 13.0, *)
+#Preview("Motion Lab · Dark") {
+    WaveformPreviewContent()
+        .preferredColorScheme(.dark)
 }
 
 private struct WaveformPreviewContent: View {
