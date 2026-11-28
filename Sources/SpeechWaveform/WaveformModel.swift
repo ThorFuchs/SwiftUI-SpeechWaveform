@@ -3,8 +3,10 @@ import Foundation
 /// An amplitude envelope ordered from oldest (left) to newest (right).
 /// Values are normalized to 0...1; non-finite values become zero.
 public struct WaveformFrame: Sendable, Equatable {
+    /// Normalized levels in chronological order (oldest first).
     public let levels: [Double]
 
+    /// Creates a frame, clipping finite levels and replacing nonfinite values with zero.
     public init(_ levels: [Double]) {
         self.levels = levels.map(Self.normalized)
     }
@@ -14,6 +16,8 @@ public struct WaveformFrame: Sendable, Equatable {
     }
 
     /// Peak-preserving reduction; linear interpolation when expanding.
+    /// - Parameter count: Number of output bars. Nonpositive counts produce an empty frame.
+    /// - Returns: A frame containing the requested number of levels for positive counts.
     public func resampled(to count: Int) -> Self {
         guard count > 0 else { return Self([]) }
         guard !levels.isEmpty else { return Self(Array(repeating: 0, count: count)) }
@@ -42,31 +46,45 @@ public struct WaveformFrame: Sendable, Equatable {
 public struct WaveformHistory: Sendable {
     private var storage: [Double]
     private var next = 0
+    /// Number of samples retained by the ring buffer.
     public var capacity: Int { storage.count }
 
+    /// Creates a zero-filled history; capacity is clamped to at least one sample.
     public init(capacity: Int = 61) {
         storage = Array(repeating: 0, count: max(1, capacity))
     }
 
+    /// Appends a normalized display level, replacing the oldest sample.
     public mutating func append(_ level: Double) {
         storage[next] = WaveformFrame.normalized(level)
         next = (next + 1) % capacity
     }
 
+    /// An immutable chronological snapshot of retained levels, including initial zero padding.
     public var frame: WaveformFrame {
         WaveformFrame(Array(storage[next...]) + Array(storage[..<next]))
     }
 
+    /// Resets all retained levels to zero without changing capacity.
     public mutating func reset() {
         storage = Array(repeating: 0, count: capacity)
         next = 0
     }
 }
 
+/// Host-owned playback lifecycle. This type does not operate an audio player.
 public enum WaveformState: Sendable, Equatable {
-    case idle, buffering, playing, paused
+    /// No active playback; renders the resting line.
+    case idle
+    /// Waiting for playback data; renders the resting line.
+    case buffering
+    /// Playback is active; displays the selected envelope source.
+    case playing
+    /// Playback is paused; the animated view settles to its resting line.
+    case paused
 }
 
+/// Selects procedural activity or caller-provided amplitude history.
 public enum WaveformSource: Sendable, Equatable {
     /// Decorative procedural envelope, not measured audio.
     case activity
@@ -74,9 +92,16 @@ public enum WaveformSource: Sendable, Equatable {
     case measured(WaveformFrame)
 }
 
+/// Built-in waveform densities and fixed heights, independent of the host's width.
 public enum WaveformPreset: String, CaseIterable, Sendable {
-    case compact, medium, expanded
+    /// Fifteen bars and 24 points of height, suitable for a toolbar.
+    case compact
+    /// Thirty-five bars and 44 points of height, suitable for a compact player.
+    case medium
+    /// Sixty-one bars and 88 points of height, suitable for a full player.
+    case expanded
 
+    /// Number of rounded bars in this preset.
     public var barCount: Int {
         switch self {
         case .compact: 15
@@ -85,6 +110,7 @@ public enum WaveformPreset: String, CaseIterable, Sendable {
         }
     }
 
+    /// Nominal view height in points.
     public var height: Double {
         switch self {
         case .compact: 24
@@ -97,6 +123,12 @@ public enum WaveformPreset: String, CaseIterable, Sendable {
 /// Deterministic, continuously sampled procedural envelope.
 /// Does not claim to represent speech samples, phonemes or actual pauses.
 public enum ActivityEnvelope {
+    /// Samples a decorative, deterministic activity envelope over a history window.
+    /// - Parameters:
+    ///   - time: Presentation time in seconds; nonfinite time uses zero.
+    ///   - barCount: Number of output levels; nonpositive counts return an empty frame.
+    ///   - historyDuration: Seconds of activity represented by the frame.
+    /// - Returns: Normalized levels, oldest first. This is not a PCM measurement.
     public static func frame(at time: TimeInterval, barCount: Int,
                              historyDuration: TimeInterval = 2.4) -> WaveformFrame {
         guard barCount > 0 else { return WaveformFrame([]) }
@@ -123,10 +155,19 @@ public enum ActivityEnvelope {
 
 /// Pure, testable selection of display data. No timer, audio device or global state.
 public struct WaveformPresentation: Sendable {
+    /// Preset used to resolve the output bar count.
     public let preset: WaveformPreset
 
+    /// Creates a pure presentation resolver for a preset.
     public init(preset: WaveformPreset) { self.preset = preset }
 
+    /// Resolves a target frame, without interpolation or playback side effects.
+    /// - Parameters:
+    ///   - source: Procedural activity or caller-provided amplitude history.
+    ///   - state: Host playback state; nonplaying states return the resting frame.
+    ///   - time: Presentation time in seconds.
+    ///   - reduceMotion: Uses a fixed procedural frame or a resting measured frame.
+    /// - Returns: The target frame at the preset's bar count.
     public func frame(source: WaveformSource, state: WaveformState,
                       at time: TimeInterval, reduceMotion: Bool = false) -> WaveformFrame {
         let count = preset.barCount

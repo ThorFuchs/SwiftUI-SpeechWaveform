@@ -2,7 +2,15 @@
 import SwiftUI
 import Foundation
 
-/// Decorative activity or measured-envelope indicator. Playback stays with the host.
+/// A native, decorative SwiftUI waveform for a host-owned playback session.
+///
+/// The default activity source is a procedural visualization, not a measurement.
+/// Supply a measured source for caller-provided amplitude history aligned with
+/// audible playback. The view respects Reduce Motion, pauses its timeline when
+/// settled or in a background scene, and owns no playback engine or controls.
+///
+/// Set the width in the host layout. The preset specifies height and bar count.
+/// Playback controls should expose their state to accessibility independently.
 public struct SpeechWaveformView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.scenePhase) private var scenePhase
@@ -13,6 +21,12 @@ public struct SpeechWaveformView: View {
     private let preset: WaveformPreset
     private let tint: Color
 
+    /// Creates a waveform with a playback state, source, preset and tint.
+    /// - Parameters:
+    ///   - state: The current host playback state.
+    ///   - source: Activity visualization or a normalized amplitude frame.
+    ///   - preset: Bar count and nominal height.
+    ///   - tint: Color resolved by SwiftUI in the surrounding environment.
     public init(state: WaveformState,
                 source: WaveformSource = .activity,
                 preset: WaveformPreset = .medium,
@@ -27,6 +41,7 @@ public struct SpeechWaveformView: View {
         .init(state: state, source: source, preset: preset, reduceMotion: reduceMotion)
     }
 
+    /// The native Canvas presentation driven by a system-scheduled timeline.
     public var body: some View {
         let now = ProcessInfo.processInfo.systemUptime
         let snapshot = resolvedMotion(at: now)
