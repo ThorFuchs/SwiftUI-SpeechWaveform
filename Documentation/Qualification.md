@@ -16,8 +16,9 @@ test by conditional compilation.
 For Apple SDK and documentation checks on macOS:
 
 ```sh
-xcodebuild -scheme SpeechWaveform -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build
-xcodebuild docbuild -scheme SpeechWaveform -destination 'generic/platform=macOS' CODE_SIGNING_ALLOWED=NO
+SCHEME="$(bash Scripts/resolve-xcode-scheme.sh)"
+xcodebuild -scheme "$SCHEME" -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build
+xcodebuild docbuild -scheme "$SCHEME" -destination 'generic/platform=macOS' CODE_SIGNING_ALLOWED=NO
 bash Scripts/capture-gallery.sh
 ```
 
