@@ -1,6 +1,7 @@
 #if os(macOS) && canImport(SwiftUI)
 import XCTest
 import SwiftUI
+import CoreGraphics
 import SpeechWaveform
 
 final class NativeViewTests: XCTestCase {
@@ -11,10 +12,11 @@ final class NativeViewTests: XCTestCase {
                 for source in [WaveformSource.activity, .measured(WaveformFrame([0, 0.5, 1]))] {
                     let view = SpeechWaveformView(state: state, source: source, preset: preset, tint: .blue)
                         .frame(width: 240)
-                        .environment(\.accessibilityReduceMotion, true)
                     let renderer = ImageRenderer(content: view)
                     renderer.scale = 1
-                    let image = try XCTUnwrap(renderer.cgImage)
+                    // Reduce Motion is a read-only system environment value.
+                    // The pure presentation tests cover both motion policies independently.
+                    let image: CGImage = try XCTUnwrap(renderer.cgImage)
                     XCTAssertEqual(image.width, 240)
                     XCTAssertEqual(image.height, Int(preset.height))
                 }
