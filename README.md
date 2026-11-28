@@ -13,12 +13,11 @@ Smooth, interruption-aware motion. Three sizes. Two envelope sources.
 No package dependencies, no audio engine and no microphone access.
 
 <p align="center">
-  <img src="Documentation/Gallery/light.svg" width="47%" alt="Illustration of compact, medium and expanded waveforms in a light appearance" />
-  <img src="Documentation/Gallery/dark.svg" width="47%" alt="Illustration of compact, medium and expanded waveforms in a dark appearance" />
+  <img src="Documentation/Gallery/native-light.png" width="47%" alt="Native SwiftUI rendering of compact, medium, expanded and measured-source waveforms in light appearance" />
+  <img src="Documentation/Gallery/native-dark.png" width="47%" alt="Native SwiftUI rendering of compact, medium, expanded and measured-source waveforms in dark appearance" />
 </p>
 
-*Design illustrations based on the procedural envelope, not native screenshots.
-Capture native light and dark gallery images using the [gallery example](Examples/Gallery).*
+*Native SwiftUI renders in Light and Dark Mode; the measured-source row uses illustrative sample data. Reproduce them with the [gallery example](Examples/Gallery).*
 
 ## At a glance
 
@@ -50,7 +49,7 @@ In Xcode, choose **File → Add Package Dependencies…**, enter
 `https://github.com/ThorFuchs/SwiftUI-SpeechWaveform.git`, and add the
 `SpeechWaveform` library product to your target.
 
-In SwiftPM, once 1.0.0 is published:
+In SwiftPM:
 
 ```swift
 dependencies: [
@@ -62,8 +61,7 @@ dependencies: [
 ```
 
 Add `.product(name: "SpeechWaveform", package: "SwiftUI-SpeechWaveform")`
-to the consuming target. Until a release exists, select a reviewed Git revision
-instead of a version.
+to the consuming target.
 
 ## Quick start
 

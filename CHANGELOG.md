@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 1.0.0
+
 ### Added
 
 - Native SpeechWaveformView with compact, medium and expanded presets.
@@ -11,5 +13,6 @@
 - Debug/Release qualification for the core and native macOS rendering;
   public hosted CI for Apple SDK and Linux checks.
 
-The first release will be 1.0.0 after native, documentation, gallery and CI
-acceptance. No version tag is implied by this changelog.
+Initial stable API release. The activity source is procedural, not a measurement.
+The measured source accepts caller-provided normalized amplitude history.
+See the public CI and qualification guide for verified platforms and checks.

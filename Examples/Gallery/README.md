@@ -14,7 +14,6 @@ The activity row is a snapshot of procedural motion; the measured example uses
 illustrative sample data, not a recording. No desktop capture, microphone,
 network or audio engine is used.
 
-Commit the PNG files only after inspecting the result. Replace the two SVG
-references in README.md with the reviewed PNGs and update the caption to
-"Native SwiftUI renders; measured example uses sample data." The vector
-illustrations can remain as lightweight assets.
+The root README uses reviewed native PNGs. Regenerate and commit them only
+after inspecting the result. The vector illustrations remain lightweight
+reference assets.
