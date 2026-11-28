@@ -34,6 +34,15 @@ jobs:
             -derivedDataPath "$RUNNER_TEMP/waveform-docc" CODE_SIGNING_ALLOWED=NO
       - name: Render native gallery
         run: bash Scripts/capture-gallery.sh
+      - name: Upload native gallery
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: speechwaveform-native-gallery
+          path: |
+            Documentation/Gallery/native-light.png
+            Documentation/Gallery/native-dark.png
+          if-no-files-found: error
+          retention-days: 7
 
   linux:
     if: github.event.repository.private == false
