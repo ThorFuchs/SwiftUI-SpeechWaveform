@@ -1,9 +1,9 @@
 # SwiftUI-SpeechWaveform
 
+[![Release](https://img.shields.io/github/v/release/ThorFuchs/SwiftUI-SpeechWaveform)](https://github.com/ThorFuchs/SwiftUI-SpeechWaveform/releases/latest)
 [![CI](https://github.com/ThorFuchs/SwiftUI-SpeechWaveform/actions/workflows/qualification.yml/badge.svg?branch=main)](https://github.com/ThorFuchs/SwiftUI-SpeechWaveform/actions/workflows/qualification.yml)
-[![Release](https://img.shields.io/github/v/release/ThorFuchs/SwiftUI-SpeechWaveform)](https://github.com/ThorFuchs/SwiftUI-SpeechWaveform/releases)
+[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 [![Swift 6](https://img.shields.io/badge/Swift-6-F05138?logo=swift&logoColor=white)](#requirements)
-[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
 [![Dependencies: 0](https://img.shields.io/badge/dependencies-0-0D9488)](Package.swift)
 
 **Give spoken content a little life.**
@@ -151,17 +151,24 @@ Open Package.swift in Xcode and choose **Product → Build Documentation**
 to browse the native API reference. The interactive Motion Lab previews
 are registered in [SpeechWaveformView.swift](Sources/SpeechWaveform/SpeechWaveformView.swift).
 
-## Related projects
-
-| Project | Focus |
-| --- | --- |
-| [Swift-MD](https://github.com/ThorFuchs/Swift-MD) | Markdown-to-HTML compilation |
-| [Swift-JSON](https://github.com/ThorFuchs/Swift-JSON) | Exact, typed JSON for Swift |
-| [Swift-Liquid](https://github.com/ThorFuchs/Swift-Liquid) | Liquid template rendering |
-| [Swift-MCP-Server](https://github.com/ThorFuchs/Swift-MCP-Server) | Swift SDK for the Model Context Protocol |
-
-These are independent projects, not dependencies.
-
 ## License
 
 [Apache License 2.0](LICENSE). Maintained by [ThorFuchs](https://github.com/ThorFuchs).
+
+## Related projects
+
+Independent public libraries in the Swift document and publishing ecosystem. The links describe related capabilities, not mandatory package dependencies.
+
+| Project | Focus |
+| --- | --- |
+| [Swift-GFM](https://github.com/ThorFuchs/Swift-GFM) | GFM parsing, typed Markdown ASTs, source positions and rendering. |
+| [Swift-MD](https://github.com/ThorFuchs/Swift-MD) | Markdown-to-HTML compilation and document export adapters. |
+| [Swift-MD-Adapters](https://github.com/ThorFuchs/Swift-MD-Adapters) | Generated SwiftPM distribution of SwiftMD adapters. |
+| [Swift-HTML](https://github.com/ThorFuchs/Swift-HTML) | HTML parsing, querying and DOM transformation. |
+| [Swift-Highlight](https://github.com/ThorFuchs/Swift-Highlight) | Source-code tokenization, HTML and native text highlighting. |
+| [Swift-KaTeX](https://github.com/ThorFuchs/Swift-KaTeX) | TeX formula rendering and SwiftUI vector PDF artwork. |
+| [Swift-Mermaid](https://github.com/ThorFuchs/Swift-Mermaid) | Mermaid diagram rendering and SwiftUI vector PDF/SVG artwork. |
+| [Swift-Math-Engine](https://github.com/ThorFuchs/Swift-Math-Engine) | Native mathematical notation, layout and export engine (in development). |
+| [Swift-Typst](https://github.com/ThorFuchs/Swift-Typst) | Embedded Typst compilation and PDF generation. |
+
+Other public projects: [Swift-JSON](https://github.com/ThorFuchs/Swift-JSON), [Swift-Liquid](https://github.com/ThorFuchs/Swift-Liquid), and [Swift-MCP-Server](https://github.com/ThorFuchs/Swift-MCP-Server).
